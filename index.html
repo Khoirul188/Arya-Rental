@@ -2054,17 +2054,18 @@
             <p class="sub">Testimoni</p>
             <h2>Apa kata pelanggan kami</h2>
           </div>
-          <div class="avatar-wrap"><img class="avatar"
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6M-Z7Wj_c_cfZ1pw16h7FHRO2tl0XJYcGqZDaHN4MPSidaTtEDf7jTjU&s=10"
-              width="96" height="96" alt="Foto"></div>
+          <div class="avatar-wrap"><img class="avatar" src="https://i.pravatar.cc/200?img=12" width="96"
+              height="96" alt="Foto pelanggan Rina"></div>
           <div class="slider"><span class="mark" aria-hidden="true">&ldquo;</span>
             <div>
-              <p class="slide" hidden>Tempat testimoni pelanggan pertama. Ganti dengan ulasan asli setelah layanan
-                digunakan.</p>
-              <p class="slide">Tempat testimoni pelanggan kedua. Ceritakan pengalaman sewa lepas kunci di sini.</p>
-              <p class="slide" hidden>Tempat testimoni pelanggan ketiga. Ceritakan pengalaman sewa dengan sopir di sini.
-              </p>
-              <p class="slide" hidden>Tempat testimoni pelanggan keempat. Ulasan asli akan tampil di bagian ini.</p>
+              <p class="slide" hidden>Proses booking cepat, mobilnya bersih, dan kondisinya prima. Perjalanan keluarga
+                jadi jauh lebih nyaman.</p>
+              <p class="slide">Adminnya responsif dan pengambilan mobil sangat mudah. Saya pasti sewa di sini lagi saat
+                ke kota ini.</p>
+              <p class="slide" hidden>Sopir datang tepat waktu, ramah, dan hafal rute. Kami bisa menikmati perjalanan
+                tanpa repot memikirkan arah.</p>
+              <p class="slide" hidden>Harga transparan tanpa biaya tambahan yang mengejutkan. Mobil juga wangi dan siap
+                digunakan sejak awal.</p>
             </div><span class="mark" aria-hidden="true">&rdquo;</span>
           </div>
           <div class="dots"><button type="button" aria-label="Testimoni 1"></button><button type="button"
@@ -2650,9 +2651,18 @@
 
     // Slider testimoni
     const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.dots button');
+    const testimonialPhotos = [
+      { src: 'https://i.pravatar.cc/200?img=12', alt: 'Foto pelanggan Rina' },
+      { src: 'https://i.pravatar.cc/200?img=47', alt: 'Foto pelanggan Dimas' },
+      { src: 'https://i.pravatar.cc/200?img=32', alt: 'Foto pelanggan Sinta' },
+      { src: 'https://i.pravatar.cc/200?img=68', alt: 'Foto pelanggan Arif' }
+    ];
+    const testimonialAvatar = document.querySelector('.avatar');
     dots.forEach((dot, i) => dot.addEventListener('click', () => {
       slides.forEach((s, j) => (s.hidden = i !== j));
       dots.forEach((d, j) => i === j ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      testimonialAvatar.src = testimonialPhotos[i].src;
+      testimonialAvatar.alt = testimonialPhotos[i].alt;
     }));
 
     // Router hash: Beranda, Armada, Detail & Pesan, Cek Pemesanan
