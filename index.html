@@ -1515,16 +1515,27 @@
 
       header .wrap {
         min-height: 58px;
-        flex-wrap: wrap
+        position: relative
       }
 
       .menu {
         display: none;
-        order: 3;
-        width: 100%;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        z-index: 1;
         flex-direction: column;
-        gap: 6px;
-        padding-bottom: 18px
+        gap: 2px;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid rgba(17, 17, 17, .08);
+        border-radius: 16px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .14)
+      }
+
+      .menu a {
+        padding: 11px 12px
       }
 
       .menu.open {
@@ -2620,8 +2631,16 @@
 
     // Menu ponsel
     const menu = document.getElementById('menu'), burger = document.getElementById('burger');
-    burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
-    menu.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
+    burger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+      burger.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+    });
+    menu.addEventListener('click', () => {
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Buka menu');
+    });
 
     // Scroll reveal
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
